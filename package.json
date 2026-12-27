@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "description": "The website for arnaud.sh",
   "scripts": {
-    "start": "npm-run-all -p dev:*",
-    "build": "run-s build:*",
+    "start": "npm run dev:11ty & npm run dev:css & wait",
+    "build": "npm run build:11ty && npm run build:css",
     "dev:11ty": "eleventy --serve",
     "dev:css": "tailwindcss -i assets/css/tailwind.css -o _site/assets/css/tailwind.css --watch --postcss",
     "build:11ty": "eleventy",
@@ -21,16 +21,15 @@
   },
   "homepage": "https://github.com/lightdiscord/arnaud.sh#readme",
   "dependencies": {
-    "@11ty/eleventy": "^3.1.5",
-    "@tailwindcss/typography": "^0.5.19",
-    "autoprefixer": "^10.4.27",
-    "npm-run-all": "^4.1.5",
-    "postcss": "^8.5.9",
+    "@11ty/eleventy": "^3.2.0",
+    "@tailwindcss/typography": "^0.5.20",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.35",
     "prism-themes": "^1.9.0",
-    "tailwindcss": "^4.2.2"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
-    "@tailwindcss/cli": "^4.2.2"
+    "@tailwindcss/cli": "^4.3.5"
   }
 }
